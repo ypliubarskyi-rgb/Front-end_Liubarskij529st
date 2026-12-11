@@ -10,27 +10,70 @@ header {
 
   .logo {
     width: 104px;
+    order: 1;
 
     img {
       display: block;
       max-width: 100%;
-
     }
   }
 
   nav {
-    width: calc(100% - 292px);
+    display: contents;
+
+    .burger-menu {
+      order: 2;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+
+      .menu-toggle {
+        margin: 0;
+        cursor: pointer;
+        transition: background-color 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
+
+        &:focus {
+          outline: none;
+        }
+
+        // Активний стан кнопки, коли меню відкрите
+        &.is-open {
+          opacity: 0.85;
+        }
+      }
+
+      @media (min-width: 992px) {
+        display: none;
+      }
+    }
 
     .main-menu {
+      order: 5;
+      flex-basis: 100%;
+      width: 100%;
       margin: 0;
-      padding: 0;
+      padding: 10px 0 0;
       list-style: none;
-      display: flex;
+      display: none;
       flex-direction: row;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 24px;
       justify-content: center;
+      align-items: center;
       font-weight: bold;
+
+      &.show {
+        display: flex;
+      }
+
+      @media (min-width: 992px) {
+        order: 2;
+        flex-basis: auto;
+        width: calc(100% - 292px);
+        padding-top: 0;
+        display: flex;
+        gap: 20px;
+      }
 
       .menu-link {
         text-decoration: none;
@@ -46,16 +89,28 @@ header {
   }
 
   .search {
+    order: 3;
     width: 24px;
-    margin-left: auto;
+    margin-left: 0;
+
+    @media (min-width: 992px) {
+      margin-left: auto;
+    }
 
     a {
       display: block;
+
+      img {
+        display: block;
+        filter: brightness(0) invert(1);
+      }
     }
   }
 
   .lang {
+    order: 4;
     width: 104px;
+    flex-shrink: 0;
 
     .lang-wrapper {
       list-style: none;
@@ -65,7 +120,10 @@ header {
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      position: relative;
+      width: 104px;
 
+      // Капсула перемикача (однакова для десктопу і телефону)
       &::before {
         content: "";
         display: block;
@@ -74,6 +132,28 @@ header {
         border-radius: 100px;
         border: 1px solid var(--primary-text-color);
         order: 2;
+        box-sizing: border-box;
+      }
+
+      // Рухомий кружок прапора (однаково працює на десктопі та мобільному)
+      &::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 33px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: linear-gradient(to bottom, #0057b7 50%, #ffd700 50%);
+        transition: transform 0.3s ease, background 0.3s ease;
+        pointer-events: none;
+      }
+
+      // Коли активна EN — прапор плавно з'їжджає вправо (і на десктопі, і на мобільному)
+      &.is-en::after,
+      &:has(.en a.is-active)::after {
+        transform: translateX(18px);
+        background: radial-gradient(circle, #cf142b 35%, #ffffff 36%, #ffffff 55%, #00247d 56%);
       }
 
       li {
@@ -90,6 +170,8 @@ header {
           font-size: 14px;
           font-weight: bold;
           line-height: 24px;
+          transition: color 0.3s ease;
+          cursor: pointer;
 
           &.is-active {
             color: var(--primary-text-color);
@@ -98,52 +180,10 @@ header {
 
         &.ua {
           order: 1;
-
-          a {
-            &::after {
-              content: '';
-              display: none;
-              width: 18px;
-              height: 18px;
-              border-radius: 50%;
-              background: url("../images/uk.png") no-repeat;
-              background-size: 18px 18px;
-              position: absolute;
-              top: 3px;
-              right: -31px;
-            }
-
-            &.is-active {
-              &::after {
-                display: block;
-              }
-            }
-          }
         }
 
         &.en {
           order: 3;
-
-          a {
-            &::before {
-              content: '';
-              display: none;
-              width: 18px;
-              height: 18px;
-              border-radius: 50%;
-              background: url("../images/en.png") no-repeat;
-              background-size: 18px 18px;
-              position: absolute;
-              top: 3px;
-              left: -31px;
-            }
-
-            &.is-active {
-              &::before {
-                display: block;
-              }
-            }
-          }
         }
       }
     }
