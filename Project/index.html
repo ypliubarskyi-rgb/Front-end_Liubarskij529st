@@ -2,23 +2,35 @@
 <html lang="uk" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Homepage | Department of Information and Communication Technologies</title>
 
+    <!-- Slick Carousel CSS -->
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"/>
+    <!-- Font Awesome для стрілок каруселі -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+
     <link rel="stylesheet" href="css/main.css">
+
+    <!-- jQuery та Slick Carousel JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
 </head>
 <body>
 
 <header>
     <div class="logo">
-        <a href="#">
+        <a href="index.html">
             <img src="images/logo.svg" alt="Логотип кафедри">
         </a>
     </div>
 
     <nav>
+        <div class="burger-menu">
+            <button class="menu-toggle button" type="button">Меню</button>
+        </div>
         <ul class="main-menu">
             <li><a href="#specialties" class="menu-link">Спеціальності</a></li>
             <li><a href="#science" class="menu-link">Наука</a></li>
@@ -30,7 +42,7 @@
 
     <div class="search">
         <a href="#">
-            <img src="images/magnifier.svg" alt="Пошук" width="24">
+            <img src="images/magnifier.svg" alt="Пошук">
         </a>
     </div>
 
@@ -47,10 +59,10 @@
         <div class="content-wrapper">
             <h1>Створюй майбутнє. Тут і зараз!</h1>
             <div class="description">
-                <p>Вибери не просто освіту - обери шлях до свого технологічного майбутнього! Кафедра ІКТ ХАІ - це місце, де ідеї стають реальністю, а знання відкривають двері до кар’єри мрії. Почни свій шлях вже сьогодні!</p>
+                <p>Вибери не просто освіту — обери шлях до свого технологічного майбутнього! Кафедра ІКТ ХАІ — це місце, де ідеї стають реальністю, а знання відкривають двері до кар’єри мрії. Почни свій шлях вже сьогодні!</p>
             </div>
-            <a href="#specialties" class="button">
-                <p>Дізнатися більше</p>
+            <a href="#contact" class="button">
+                <p>Хочу вступити</p>
             </a>
         </div>
         <div class="image-wrapper">
@@ -69,7 +81,7 @@
         <article>
             <div class="text_specialties">
                 <h3>F6 - бакалаврський рівень «Штучний інтелект та інформаційні системи»</h3>
-                <p>Кафедра Інформаційно-комунікаційних технологій імені О.О. Зеленського має понад 60 років досвіду освітньої та наукової діяльності. Сьогодні кафедра готує висококваліфікованих фахівців у галузі інформаційних технологій, електронних комунікацій та інфокомунікаційних систем за наступними програмами:</p>
+                <p>Кафедра Інформаційно-комунікаційних технологій імені О.О. Зеленського має понад 60 років досвіду освітньої та наукової діяльності. Сьогодні кафедра готує висококвафікованих фахівців у галузі інформаційних технологій, електронних комунікацій та інфокомунікаційних систем за наступними програмами:</p>
             </div>
         </article>
     </section>
@@ -77,7 +89,7 @@
     <section id="curriculum">
         <h2>1 Курс</h2>
 
-        <table border="1">
+        <table>
             <thead>
             <tr>
                 <th>1 семестр</th>
@@ -118,7 +130,7 @@
 
         <br>
 
-        <table border="1">
+        <table>
             <thead>
             <tr>
                 <th>2 семестр</th>
@@ -291,29 +303,52 @@
             <source src="video/news-preview.mp4" type="video/mp4">
             Ваш браузер не підтримує відеоелемент.
         </video>
-        <article>
-            <div class="text_news">
-                <h3>Викладачі кафедри взяли участь у міжнародній конференції MMAR 2026</h3>
-                <p>У Польщі відбулася міжнародна конференція MMAR 2026...</p>
-            </div>
-        </article>
-        <article>
-            <div class="text_news">
-                <h3>Вітаємо Раеда Аль-Сенайха із успішним захистом дисертації</h3>
-                <p>Аспірант кафедри успішно захистив дисертацію...</p>
-            </div>
-        </article>
+
+        <div class="news-cards">
+            <article>
+                <div class="text_news">
+                    <h3>Викладачі кафедри взяли участь у міжнародній конференції MMAR 2026</h3>
+                    <p>У Польщі відбулася міжнародна конференція MMAR 2026, присвячена сучасним методам автоматизації та робототехніки.</p>
+                </div>
+            </article>
+            <article>
+                <div class="text_news">
+                    <h3>Вітаємо Раеда Аль-Сенайха із успішним захистом дисертації</h3>
+                    <p>Аспірант кафедри успішно захистив дисерцію на здобуття наукового ступеня доктора філософії.</p>
+                </div>
+            </article>
+            <article>
+                <div class="text_news">
+                    <h3>День відкритих дверей на кафедрі ІКТ №504 ХАІ</h3>
+                    <p>Запрошуємо абітурієнтів та батьків ознайомитися з освітніми програмами та сучасними лабораторіями кафедри.</p>
+                </div>
+            </article>
+            <article>
+                <div class="text_news">
+                    <h3>Студенти кафедри перемогли у хакатоні з кібербезпеки та мереж</h3>
+                    <p>Команда студентів 3 курсу посіла призове місце у всеукраїнських змаганнях з інфокомунікаційних технологій.</p>
+                </div>
+            </article>
+            <article>
+                <div class="text_news">
+                    <h3>Нова спільна лабораторія з ІТ-партнерами кафедри</h3>
+                    <p>Відкрито оновлений навчальний простір для практичної підготовки фахівців із телекомунікацій та ШІ.</p>
+                </div>
+            </article>
+        </div>
     </section>
 </main>
 
 <footer>
     <address>
-        <a href="#">
+        <a href="index.html">
             <img src="images/logo.svg" alt="Логотип кафедри">
         </a>
         <p><a href="mailto:k504@khai.edu">k504@khai.edu</a></p>
         <p><a href="tel:+380995025775">+38 (099) 502-57-75</a></p>
     </address>
 </footer>
+
+<script type="text/javascript" src="js/main.js"></script>
 </body>
 </html>
